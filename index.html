@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JNU OSS Platform Mockup v3</title>
+  <meta name="description" content="PRD 기반 JNU OSS Platform 한 페이지 High-Fidelity HTML Mockup">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="JNU OSS Platform 홈">
+      <span class="brand-mark">JNU</span>
+      <span>
+        <strong>JNU OSS Platform</strong>
+        <small>GitHub 기반 OSS 운영 통합</small>
+      </span>
+    </a>
+
+    <nav class="top-nav" aria-label="페이지 섹션">
+      <a href="#journey">User Journey</a>
+      <a href="#screens">Screens</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#architecture">System</a>
+    </nav>
+
+    <div class="top-actions">
+      <a class="ghost-link" href="jnu-oss-mockup.html">이전 목업</a>
+      <button class="btn primary" type="button" data-action="github-login">GitHub Login</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="overview" class="hero section-pad">
+      <div class="hero-copy">
+        <p class="eyebrow">PRD v0.2 기반 clickable prototype</p>
+        <h1>전남대 SW중심대학 OSS 활동을 신청, Repo, 제출, 검토, 공개 대시보드까지 한 흐름으로 연결합니다.</h1>
+        <p class="lead">
+          GitHub를 대체하지 않고, 학생과 교수, 사업단이 GitHub 활동을 운영 데이터로 확인할 수 있도록
+          접수와 팀 정보, Repository 연결, 제출물 검토, 공개 가능한 활동 지표를 통합한 서비스 시연 목업입니다.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn primary large" type="button" data-action="start-demo">시연 시작</button>
+          <button class="btn secondary large" type="button" data-action="open-privacy">공개 데이터 원칙</button>
+        </div>
+
+        <dl class="hero-metrics" aria-label="목데이터 핵심 지표">
+          <div>
+            <dt>참여 학생</dt>
+            <dd>328</dd>
+          </div>
+          <div>
+            <dt>연결 Repository</dt>
+            <dd>84</dd>
+          </div>
+          <div>
+            <dt>검토 대기</dt>
+            <dd>17</dd>
+          </div>
+          <div>
+            <dt>공개 프로젝트</dt>
+            <dd>42</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-label="서비스 상태 요약">
+        <div class="visual-top">
+          <span class="status-pill good">MVP Pilot</span>
+          <span>2026 OSS 해커톤</span>
+        </div>
+        <div class="visual-grid">
+          <div>
+            <small>신청 접수</small>
+            <strong>126건</strong>
+            <span class="bar"><i style="width: 84%"></i></span>
+          </div>
+          <div>
+            <small>Repo Provisioning</small>
+            <strong>92%</strong>
+            <span class="bar"><i style="width: 92%"></i></span>
+          </div>
+          <div>
+            <small>제출 완료</small>
+            <strong>77팀</strong>
+            <span class="bar"><i style="width: 68%"></i></span>
+          </div>
+          <div>
+            <small>Public Activity</small>
+            <strong>1,284 commits</strong>
+            <span class="bar"><i style="width: 73%"></i></span>
+          </div>
+        </div>
+        <div class="activity-chart" aria-hidden="true">
+          <span style="height: 34%"></span>
+          <span style="height: 48%"></span>
+          <span style="height: 42%"></span>
+          <span style="height: 68%"></span>
+          <span style="height: 58%"></span>
+          <span style="height: 82%"></span>
+          <span style="height: 74%"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="role-strip section-narrow" aria-label="사용자 역할">
+      <article class="role-card">
+        <span class="role-icon">S</span>
+        <h2>학생</h2>
+        <p>GitHub 로그인 후 프로젝트 신청, 팀 구성, Repo 연결, 제출 상태와 내 활동 통계를 확인합니다.</p>
+      </article>
+      <article class="role-card">
+        <span class="role-icon">P</span>
+        <h2>교수</h2>
+        <p>강의와 팀을 선택해 Repository 현황, 학생별 활동, 보완 요청과 승인 상태를 검토합니다.</p>
+      </article>
+      <article class="role-card">
+        <span class="role-icon">A</span>
+        <h2>사업단 / 관리자</h2>
+        <p>전체 학생 현황, OSS 활동 통계, 프로젝트 공개 상태, GitHub API 운영 상태를 관리합니다.</p>
+      </article>
+    </section>
+
+    <section id="journey" class="section-pad">
+      <div class="section-heading">
+        <p class="eyebrow">Information Architecture</p>
+        <h2>한 페이지에서 보는 서비스 흐름</h2>
+        <p>PRD의 핵심 운영 단계를 발표용으로 재구성했습니다. 각 단계는 실제 API 없이 목데이터로 시연됩니다.</p>
+      </div>
+
+      <ol class="flow" aria-label="서비스 흐름">
+        <li>
+          <span>01</span>
+          <strong>GitHub Login</strong>
+          <p>학생은 GitHub OAuth, 교직원은 매직링크 또는 관리자 초대로 진입합니다.</p>
+        </li>
+        <li>
+          <span>02</span>
+          <strong>Program Intake</strong>
+          <p>프로그램 목록, 신청 마감, 팀 정보, GitHub ID, 동의 항목을 수집합니다.</p>
+        </li>
+        <li>
+          <span>03</span>
+          <strong>Repository Workflow</strong>
+          <p>사업단 GitHub Org 안에서 Repo 생성, 초대, 권한, 실패 사유를 추적합니다.</p>
+        </li>
+        <li>
+          <span>04</span>
+          <strong>Submission Review</strong>
+          <p>링크 기반 제출물과 동의 상태를 교수/교직원이 승인, 반려, 보완 요청합니다.</p>
+        </li>
+        <li>
+          <span>05</span>
+          <strong>Public Activity</strong>
+          <p>승인된 프로젝트의 Repo, Commit, PR, Star 지표를 공개 가능한 범위에서 보여줍니다.</p>
+        </li>
+      </ol>
+
+      <div class="journey-board">
+        <div class="segment" role="tablist" aria-label="역할별 여정">
+          <button class="segment-btn active" type="button" role="tab" aria-selected="true" data-role="student">학생</button>
+          <button class="segment-btn" type="button" role="tab" aria-selected="false" data-role="professor">교수</button>
+          <button class="segment-btn" type="button" role="tab" aria-selected="false" data-role="admin">관리자</button>
+        </div>
+        <div id="journey-content" class="journey-content" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="screens" class="section-pad tinted">
+      <div class="section-heading">
+        <p class="eyebrow">Clickable Screens</p>
+        <h2>PRD 필수 화면</h2>
+        <p>카드를 선택하면 해당 화면의 핵심 UI와 다음 행동이 모달로 열립니다.</p>
+      </div>
+
+      <div class="screen-grid" id="screen-grid" aria-label="주요 화면 목록"></div>
+    </section>
+
+    <section id="dashboard" class="section-pad">
+      <div class="section-heading">
+        <p class="eyebrow">Dashboard Preview</p>
+        <h2>역할별 대시보드 시연</h2>
+        <p>상단 탭으로 학생, 교수, 관리자 관점의 핵심 정보를 즉시 전환합니다.</p>
+      </div>
+
+      <div class="dashboard-shell">
+        <aside class="mock-sidebar" aria-label="목업 사이드바">
+          <strong>OSS Console</strong>
+          <button class="mock-nav active" type="button" data-dashboard="student">Student</button>
+          <button class="mock-nav" type="button" data-dashboard="professor">Professor</button>
+          <button class="mock-nav" type="button" data-dashboard="admin">Admin</button>
+          <button class="mock-nav" type="button" data-action="open-review">Review Queue</button>
+        </aside>
+        <div class="dashboard-preview">
+          <div class="preview-top">
+            <div>
+              <p class="eyebrow">Live mock data</p>
+              <h3 id="preview-title">Student Dashboard</h3>
+            </div>
+            <button class="btn secondary" type="button" data-action="refresh-mock">Snapshot 새로고침</button>
+          </div>
+          <div id="preview-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section-pad tinted">
+      <div class="section-heading">
+        <p class="eyebrow">System Structure</p>
+        <h2>운영 데이터 구조와 공개 경계</h2>
+        <p>서비스가 무엇을 저장하고, 무엇을 공개하지 않는지 발표에서 바로 설명할 수 있도록 구성했습니다.</p>
+      </div>
+
+      <div class="architecture-grid">
+        <article class="system-map">
+          <h3>Core Data Model</h3>
+          <div class="data-nodes" aria-label="데이터 모델">
+            <button type="button" data-entity="user">User</button>
+            <button type="button" data-entity="program">Program</button>
+            <button type="button" data-entity="team">Team</button>
+            <button type="button" data-entity="repo">Repository</button>
+            <button type="button" data-entity="submission">Submission</button>
+            <button type="button" data-entity="activity">Activity Snapshot</button>
+            <button type="button" data-entity="review">Review</button>
+            <button type="button" data-entity="audit">Audit Log</button>
+          </div>
+        </article>
+
+        <article class="privacy-panel">
+          <h3>Public Dashboard Guardrail</h3>
+          <ul>
+            <li>공개 승인된 프로젝트와 Repo 링크만 노출</li>
+            <li>Commit, PR, Star 등 활동 visibility만 표시</li>
+            <li>개인정보, 평가, 성적, FORCE 산정 근거는 비공개</li>
+            <li>API rate limit, webhook 실패, backfill queue는 운영자에게만 표시</li>
+          </ul>
+          <button class="btn primary" type="button" data-action="open-privacy">정책 자세히 보기</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="icon-button close-modal" type="button" aria-label="모달 닫기" data-action="close-modal">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <aside class="drawer hidden" id="drawer" aria-label="상세 패널">
+    <button class="icon-button close-drawer" type="button" aria-label="패널 닫기" data-action="close-drawer">×</button>
+    <div id="drawer-content"></div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
