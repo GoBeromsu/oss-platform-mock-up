@@ -86,6 +86,41 @@ noscript {
   color: #f7f8f8;
 }
 
+.landing-page {
+  display: block;
+  min-height: 100dvh;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.landing-hero {
+  min-height: min(760px, calc(100dvh - 96px));
+  margin: 0 auto;
+}
+
+.landing-section {
+  width: min(1180px, 100%);
+  margin: clamp(24px, 5vw, 64px) auto 0;
+}
+
+.landing-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.section-heading {
+  margin-bottom: var(--space-4);
+}
+
+.section-heading h2 {
+  max-width: 760px;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+}
+
 .auth-hero {
   display: grid;
   grid-template-columns: minmax(220px, 0.82fr) minmax(320px, 1fr);
@@ -197,6 +232,44 @@ noscript {
   font-size: 13px;
 }
 
+.persona-entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: min(520px, 100%);
+}
+
+.persona-entry button {
+  display: grid;
+  gap: 4px;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.06);
+  color: #ffffff;
+  text-align: left;
+}
+
+.persona-entry button:hover {
+  transform: translateY(-1px);
+  border-color: rgb(155 242 189 / 0.42);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.persona-entry span {
+  color: rgb(247 248 248 / 0.62);
+  font-size: 12px;
+}
+
+.loading-state {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  color: var(--text-soft);
+  font-weight: 760;
+}
+
 .app {
   display: grid;
   grid-template-columns: 292px minmax(0, 1fr);
@@ -219,6 +292,17 @@ noscript {
     radial-gradient(circle at 20% 0%, rgb(94 106 210 / 0.24), transparent 32%),
     linear-gradient(180deg, var(--shell-raised), var(--shell));
   color: #f7f8f8;
+}
+
+.sidebar-main,
+.sidebar-footer {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  gap: var(--space-3);
 }
 
 .brand {
@@ -327,7 +411,6 @@ noscript {
 
 .sidebar-note,
 .toast {
-  margin-top: auto;
   padding: var(--space-4);
   border: 1px solid rgb(255 255 255 / 0.08);
   border-radius: var(--radius);
@@ -357,6 +440,28 @@ noscript {
   border-color: rgb(155 242 189 / 0.34);
   color: #ffffff;
   opacity: 1;
+}
+
+.footer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.footer-action {
+  min-height: 40px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.04);
+  color: rgb(247 248 248 / 0.76);
+  font-weight: 760;
+}
+
+.footer-action:hover,
+.footer-action.active {
+  border-color: rgb(155 242 189 / 0.38);
+  background: rgb(10 124 75 / 0.22);
+  color: #ffffff;
 }
 
 .workspace {
@@ -580,7 +685,8 @@ textarea:focus-visible {
 .program-grid,
 .archive-grid,
 .ops-grid,
-.metrics {
+.metrics,
+.work-grid {
   display: grid;
   gap: var(--space-3);
 }
@@ -674,7 +780,8 @@ th {
 .queue-row,
 .archive-card,
 .ops-card,
-.status-step {
+.status-step,
+.work-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -817,10 +924,35 @@ textarea {
 }
 
 .program-card,
-.archive-card {
+.archive-card,
+.work-card {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
+}
+
+.work-grid {
+  grid-template-columns: 1fr;
+}
+
+.work-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.work-card > span {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.muted-card {
+  background: var(--surface-muted);
+}
+
+.muted-card .program-art {
+  opacity: 0.54;
 }
 
 .program-art,
@@ -986,6 +1118,13 @@ dd {
   text-align: right;
 }
 
+.rank-row.mine {
+  padding: 10px;
+  border: 1px solid rgb(10 124 75 / 0.2);
+  border-radius: var(--radius);
+  background: var(--surface-tint);
+}
+
 .bar {
   height: 10px;
   overflow: hidden;
@@ -1075,6 +1214,10 @@ dd {
     place-items: start center;
   }
 
+  .landing-page {
+    padding: 24px;
+  }
+
   .auth-hero {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1127,6 +1270,7 @@ dd {
   }
 
   .split,
+  .landing-split,
   .login-layout,
   .metrics,
   .journey,
@@ -1178,7 +1322,9 @@ dd {
   }
 
   .nav-list,
-  .role-switch {
+  .role-switch,
+  .persona-entry,
+  .footer-actions {
     grid-template-columns: 1fr;
   }
 

@@ -2,9 +2,9 @@
 
 ## 1. Product Read
 
-This artifact is a clickable React mockup for `JNU OSS Platform PRD v0.2`. It is a SaaS operations dashboard, not a marketing landing page. The UI must help a presenter explain the full service flow in one place: GitHub login, role routing, program intake, repo provisioning, student submission, staff review, public archive, and admin operations.
+This artifact is a clickable Vite React SPA mockup for `JNU OSS Platform PRD v0.2`. It is a SaaS operations dashboard with a landing-first entry surface, not a decorative marketing site. The UI must help a presenter explain the full service flow: GitHub login, role routing, program intake, repo provisioning, student submission, staff review, public archive, and admin operations.
 
-Visual direction: Linear-inspired precision and density, adapted to a university OSS operations context. Use a dark neutral application shell, light work surfaces, restrained JNU green accents, and clear status colors. The result should feel like a real internal product demo, not a decorative hero page.
+Visual direction: preserve the current Linear-inspired precision and density, adapted to a university OSS operations context. Use a dark neutral application shell, light work surfaces, restrained JNU green accents, and clear status colors. External references inform layout hierarchy only, especially left-sidebar grouping and bottom account controls; they do not replace this tone.
 
 ## 2. PRD Boundaries
 
@@ -55,16 +55,21 @@ Type scale:
 
 ## 6. Components
 
-- Auth gate: before login, render a standalone dark GitHub login screen only. Do not show the dashboard sidebar, role switcher, or route navigation until the mock login button is clicked.
-- App shell: after mock login, render the dark sidebar/topbar plus light workspace. Sidebar persists on desktop and collapses above content on mobile.
-- Role switch: selecting 학생, 교직원, 관리자, or 외부 must immediately navigate to the matching screen below.
+- Landing page: `/` renders a scrollable service walkthrough before the app shell. It introduces the userflow, PRD boundaries, program/repo/review/archive concepts, and then offers mock entry controls.
+- Persona entry: place 학생, 교직원, 관리자, and 외부 buttons directly under the mock GitHub login button. Selecting a persona enters that persona's dashboard and starts the matching userflow.
+- App shell: after persona entry, render the dark sidebar/topbar plus light workspace. Sidebar persists on desktop and collapses above content on mobile.
+- Page modules: top-level persona and workflow pages are lazy-loaded React modules under `src/pages/` so the SPA stays organized by userflow.
+- Role switch: selecting 학생, 교직원, 관리자, or 외부 from the app shell must immediately navigate to the matching dashboard.
+- Sidebar account area: settings and log out controls are pinned to the bottom of the left sidebar. Settings are available for 학생, 교직원, and 관리자.
 - Route nav button: icon-less text with group label only; avoid unclear numeric badges such as `7단계`, `2역할`, `3건`, or `3개`.
 - Panel: repeated information container with header, optional action area, and body.
 - Metric: compact number plus label, used only for real mock data.
 - Data row/table: readable team-level operational state, never decorative filler.
 - Timeline/step: ordered user journey with active and complete states.
 - Form mock: labeled controls that demonstrate intake and policy fields without submitting.
-- GitHub login panel: pre-app entry screen with mock OAuth button. The button does not call a real OAuth/API; it only transitions into the student dashboard for prototype review.
+- Competition card grid: reusable grid for selecting active, upcoming, and archived programs/competitions.
+- Staff competition management: mock create/edit/archive controls for program intake forms and competition setup.
+- GitHub login panel: pre-app entry screen with mock OAuth button. The button does not call a real OAuth/API; it transitions into a selected persona flow for prototype review.
 - Toast: confirms state changes such as approval, filter selection, or policy save.
 
 ## 7. Motion and Accessibility

@@ -1,4 +1,4 @@
-# JNU OSS Hub
+# JNU OSS Platform Mockup
 
 전남대학교(Chonnam National University) 오픈소스 소프트웨어(OSS) 플랫폼.
 
@@ -25,10 +25,10 @@ pnpm dev
 
 ## 데모 범위
 
-- 역할 선택: 외부 공개, 학생, 교직원, 시스템 관리자
-- 학생 신청서 제출과 팀 GitHub ID 입력
-- 교직원 신청 검토, 보완 요청, 승인, 자산 공개 mock
-- 팀 우선 Kaggle식 OSS 활동 리더보드
-- 관리자 사용자 생성/상태 변경/API 관찰 mock
+- `/` landing: 서비스 흐름 설명과 GitHub mock CTA 아래 persona 진입
+- 학생: 대회 카드 선택, 신청/팀 정보, repo/제출 상태, 올해 작업물과 내 활동 리더보드
+- 교직원: Force 지표 리더보드, 검토 큐, repo 실패 후속 조치, 대회 신청 폼 CRUD
+- 관리자: GitHub App/API/권한/감사 로그와 공개 정책 운영 mock
+- 외부인: 승인 프로젝트 archive와 public-safe GitHub activity visibility
 
 추가된 PRD 외 demo 범위는 `docs/prd-additions-demo-scope.md`에 정리했습니다.
